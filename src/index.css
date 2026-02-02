@@ -1,0 +1,326 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Educational Books Showcase - Bright & Playful Design System */
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 240 10% 10%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 240 5% 45%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 240 10% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 262 83% 58%;
+
+    --radius: 0.75rem;
+
+    /* Category Colors - Bright & Playful */
+    --science: 174 72% 40%;
+    --science-light: 174 72% 95%;
+    --literature: 346 77% 55%;
+    --literature-light: 346 77% 95%;
+    --history: 36 93% 50%;
+    --history-light: 36 93% 95%;
+    --technology: 262 83% 58%;
+    --technology-light: 262 83% 95%;
+    --self-dev: 152 69% 40%;
+    --self-dev-light: 152 69% 95%;
+
+    /* Reading Level Colors */
+    --beginner: 152 69% 40%;
+    --intermediate: 36 93% 50%;
+    --advanced: 346 77% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 262 83% 58%;
+  }
+
+  .dark {
+    --background: 240 10% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 10% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 10% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 262 83% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 18%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 240 5% 18%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 240 5% 18%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 5% 22%;
+    --input: 240 5% 22%;
+    --ring: 262 83% 65%;
+
+    /* Category Colors - Dark Mode (muted but still vibrant) */
+    --science: 174 50% 45%;
+    --science-light: 174 50% 15%;
+    --literature: 346 55% 50%;
+    --literature-light: 346 55% 15%;
+    --history: 36 70% 45%;
+    --history-light: 36 70% 15%;
+    --technology: 262 60% 55%;
+    --technology-light: 262 60% 15%;
+    --self-dev: 152 50% 45%;
+    --self-dev-light: 152 50% 15%;
+
+    /* Reading Level Colors - Dark */
+    --beginner: 152 50% 45%;
+    --intermediate: 36 70% 45%;
+    --advanced: 346 55% 50%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 262 83% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 262 83% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Category background utilities */
+  .bg-category-science {
+    background-color: hsl(var(--science-light));
+  }
+  .bg-category-literature {
+    background-color: hsl(var(--literature-light));
+  }
+  .bg-category-history {
+    background-color: hsl(var(--history-light));
+  }
+  .bg-category-technology {
+    background-color: hsl(var(--technology-light));
+  }
+  .bg-category-self-dev {
+    background-color: hsl(var(--self-dev-light));
+  }
+
+  /* Category accent colors */
+  .text-category-science {
+    color: hsl(var(--science));
+  }
+  .text-category-literature {
+    color: hsl(var(--literature));
+  }
+  .text-category-history {
+    color: hsl(var(--history));
+  }
+  .text-category-technology {
+    color: hsl(var(--technology));
+  }
+  .text-category-self-dev {
+    color: hsl(var(--self-dev));
+  }
+
+  /* Border category colors */
+  .border-category-science {
+    border-color: hsl(var(--science));
+  }
+  .border-category-literature {
+    border-color: hsl(var(--literature));
+  }
+  .border-category-history {
+    border-color: hsl(var(--history));
+  }
+  .border-category-technology {
+    border-color: hsl(var(--technology));
+  }
+  .border-category-self-dev {
+    border-color: hsl(var(--self-dev));
+  }
+
+  /* Reading level badges */
+  .badge-beginner {
+    background-color: hsl(var(--beginner) / 0.15);
+    color: hsl(var(--beginner));
+    border: 1px solid hsl(var(--beginner) / 0.3);
+  }
+  .badge-intermediate {
+    background-color: hsl(var(--intermediate) / 0.15);
+    color: hsl(var(--intermediate));
+    border: 1px solid hsl(var(--intermediate) / 0.3);
+  }
+  .badge-advanced {
+    background-color: hsl(var(--advanced) / 0.15);
+    color: hsl(var(--advanced));
+    border: 1px solid hsl(var(--advanced) / 0.3);
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-heart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-heart {
+  animation: pulse-heart 0.3s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted-foreground) / 0.1) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out forwards;
+}
+
+/* Staggered animation delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+.stagger-7 { animation-delay: 0.7s; }
+.stagger-8 { animation-delay: 0.8s; }
+
+/* Card hover glow effects */
+.card-glow-science:hover {
+  box-shadow: 0 10px 40px -10px hsl(var(--science) / 0.4);
+}
+.card-glow-literature:hover {
+  box-shadow: 0 10px 40px -10px hsl(var(--literature) / 0.4);
+}
+.card-glow-history:hover {
+  box-shadow: 0 10px 40px -10px hsl(var(--history) / 0.4);
+}
+.card-glow-technology:hover {
+  box-shadow: 0 10px 40px -10px hsl(var(--technology) / 0.4);
+}
+.card-glow-self-dev:hover {
+  box-shadow: 0 10px 40px -10px hsl(var(--self-dev) / 0.4);
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
